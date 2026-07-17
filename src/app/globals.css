@@ -1,26 +1,225 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-sans: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Manrope', ui-sans-serif, system-ui, sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-bg-light: #F6F6F6;
+  --color-bg-dark: #121212;
+  --color-surface-light: #FFFFFF;
+  --color-surface-dark: #1E1E1E;
+  --color-text-primary-light: #0C1830;
+  --color-text-primary-dark: #F5F5F5;
+  --color-text-secondary-light: #555555;
+  --color-text-secondary-dark: #AAAAAA;
+  --color-accent: #3D5AF1;
+  --color-accent-hover: #2D4AD1;
+  --color-accent-light: #EEEEEE;
+  --color-accent-dark: #1A2A4A;
+  --color-secondary-light: #F6F6F6;
+  --color-secondary-dark: #2A2A2A;
+  --color-border-light: rgba(0,0,0,0.05);
+  --color-border-dark: rgba(255,255,255,0.05);
+  --color-input-bg-light: #EEEEEE;
+  --color-input-bg-dark: #2A2A2A;
+  --color-divider-light: #E5E9F0;
+  --color-divider-dark: #333333;
+  --color-link-light: #0000EE;
+  --color-link-dark: #7B9FFF;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --radius-card: 20px;
+  --radius-pill: 50px;
+  --radius-button: 43px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  background-color: var(--color-bg-light);
+  color: var(--color-text-primary-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-primary-dark);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+.card-custom {
+  background: var(--color-surface-light);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-card);
+  box-shadow: rgba(0,0,0,0.05) 3px 3px 20px 0px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card-custom:hover {
+  box-shadow: rgba(0,0,0,0.1) 3px 6px 30px 0px;
+  transform: translateY(-2px);
+}
+
+.dark .card-custom {
+  background: var(--color-surface-dark);
+  border: 1px solid var(--color-border-dark);
+  box-shadow: rgba(0,0,0,0.2) 3px 3px 20px 0px;
+}
+
+.dark .card-custom:hover {
+  box-shadow: rgba(0,0,0,0.4) 3px 6px 30px 0px;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: #FFFFFF;
+  border-radius: var(--radius-button);
+  padding: 12px 24px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--color-secondary-light);
+  color: var(--color-link-light);
+  border-radius: var(--radius-pill);
+  padding: 10px 20px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid rgba(0,0,0,0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: #e8e8e8;
+}
+
+.dark .btn-secondary {
+  background: var(--color-secondary-dark);
+  color: #FFFFFF;
+  border-color: rgba(255,255,255,0.25);
+}
+
+.dark .btn-secondary:hover {
+  background: #3a3a3a;
+}
+
+.input-field {
+  background: var(--color-input-bg-light);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-secondary-light);
+  padding: 12px 20px;
+  border: none;
+  box-shadow: rgb(213,213,213) 0px 0px 0px 1px inset;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  outline: none;
+  transition: box-shadow 0.2s ease;
+  width: 100%;
+}
+
+.input-field:focus {
+  box-shadow: var(--color-accent) 0px 0px 0px 2px inset;
+}
+
+.dark .input-field {
+  background: var(--color-input-bg-dark);
+  color: var(--color-text-secondary-dark);
+  box-shadow: rgba(100,100,100,0.3) 0px 0px 0px 1px inset;
+}
+
+.dark .input-field:focus {
+  box-shadow: var(--color-accent) 0px 0px 0px 2px inset;
+}
+
+.section-link {
+  color: var(--color-link-light);
+}
+
+.dark .section-link {
+  color: var(--color-link-dark);
+}
+
+.badge-custom {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-light);
+  color: var(--color-text-secondary-light);
+}
+
+.dark .badge-custom {
+  background: var(--color-accent-dark);
+  color: var(--color-text-secondary-dark);
+}
+
+.promo-banner {
+  background: linear-gradient(135deg, #3D5AF1 0%, #6C5CE7 100%);
+  color: #FFFFFF;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #444;
+}
+
+.container-main {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.faq-answer {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.3s ease;
+}
+
+.faq-answer.open {
+  max-height: 500px;
+}
+
+.hamburger-line {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  margin: 4px 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  border-radius: 2px;
 }
