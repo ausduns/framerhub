@@ -27,10 +27,12 @@ export default async function InspirationDetailPage({
           Back to Inspiration
         </Link>
         <div className="max-w-3xl">
-          <div className="aspect-video bg-gradient-to-br from-accent/15 to-purple-300/10 dark:from-accent-dark dark:to-purple-900/30 rounded-[20px] flex items-center justify-center mb-8">
-            <span className="text-3xl font-bold font-heading text-accent/30 dark:text-accent/50 text-center px-4">
-              {inspiration.title}
-            </span>
+          <div className="aspect-video rounded-[20px] overflow-hidden bg-accent-light dark:bg-accent-dark/50 mb-8">
+            <img
+              src={inspiration.image}
+              alt={inspiration.title}
+              className="w-full h-full object-cover"
+            />
           </div>
           <h1 className="text-[36px] md:text-[48px] font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-4">
             {inspiration.title}

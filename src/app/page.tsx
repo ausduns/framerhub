@@ -17,24 +17,34 @@ export default function Home() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative py-20 md:py-28 lg:py-36 overflow-hidden">
-        {/* Decorative floating elements */}
-        <div className="absolute top-10 left-[10%] w-12 h-12 rounded-2xl bg-accent/10 dark:bg-accent-dark rotate-12 hero-decoration" />
-        <div className="absolute top-20 right-[15%] w-8 h-8 rounded-full bg-accent/15 dark:bg-accent/30 hero-decoration" />
-        <div className="absolute bottom-20 left-[20%] w-6 h-6 rounded-lg bg-purple-400/20 dark:bg-purple-400/10 rotate-45 hero-decoration" />
-        <div className="absolute top-40 right-[25%] w-16 h-16 rounded-2xl bg-blue-400/10 dark:bg-blue-400/5 -rotate-12 hero-decoration" />
-
+      <section className="relative pt-20 pb-16 md:pt-28 md:pb-24 overflow-hidden">
         <div className="container-main relative z-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-[40px] md:text-[50px] lg:text-[56px] font-bold font-heading leading-[1.1] text-text-primary-light dark:text-text-primary-dark mb-6">
-              {siteConfig.heroHeading}
-            </h1>
-            <p className="text-lg text-text-secondary-light dark:text-text-secondary-dark max-w-2xl mx-auto mb-10 leading-relaxed">
-              {siteConfig.heroSubtext}
-            </p>
-            <Link href={siteConfig.heroCTALink} className="btn-primary text-base px-8 py-3.5">
-              {siteConfig.heroCTA}
-            </Link>
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Left: Hero text */}
+            <div className="max-w-xl">
+              <h1 className="text-[40px] md:text-[50px] lg:text-[56px] font-bold font-heading leading-[1.08] text-text-primary-light dark:text-text-primary-dark mb-6">
+                {siteConfig.heroHeading}
+              </h1>
+              <p className="text-lg text-text-secondary-light dark:text-text-secondary-dark mb-10 leading-relaxed">
+                {siteConfig.heroSubtext}
+              </p>
+              <Link
+                href={siteConfig.heroCTALink}
+                className="btn-primary text-base px-8 py-3.5"
+              >
+                {siteConfig.heroCTA}
+              </Link>
+            </div>
+
+            {/* Right: Hero illustration */}
+            <div className="relative flex items-center justify-center">
+              <img
+                src={siteConfig.heroImage}
+                alt="FramerHub hero illustration"
+                className="w-full h-auto max-w-[540px]"
+                loading="eager"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -102,13 +112,15 @@ export default function Home() {
       {/* One Membership with Unlimited Access */}
       <section className="py-16 md:py-20">
         <div className="container-main">
-          <div className="promo-banner rounded-[30px] p-10 md:p-16 relative overflow-hidden">
-            {/* Decorative floating images */}
-            <div className="absolute top-4 right-8 w-32 h-24 rounded-xl bg-white/10 rotate-6 hidden lg:block" />
-            <div className="absolute bottom-8 right-40 w-28 h-20 rounded-xl bg-white/10 -rotate-3 hidden lg:block" />
-            <div className="absolute top-12 left-[55%] w-24 h-32 rounded-xl bg-white/10 rotate-12 hidden lg:block" />
-
-            <div className="relative z-10 max-w-2xl">
+          <div className="rounded-[30px] relative overflow-hidden bg-gradient-to-br from-accent to-[#6C5CE7]">
+            {/* Background image */}
+            <img
+              src={siteConfig.membershipBannerImage}
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover opacity-20"
+              loading="lazy"
+            />
+            <div className="relative z-10 p-10 md:p-16 max-w-2xl">
               <p className="text-sm font-medium text-white/80 mb-3 uppercase tracking-wide">
                 A Next Level Framer Library
               </p>
@@ -134,7 +146,7 @@ export default function Home() {
         <div className="container-main">
           <div className="text-center max-w-3xl mx-auto">
             <h2 className="text-[28px] md:text-[36px] font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-3">
-              Access 1k+ Premium Framer Sections & Components!
+              Access 1k+ Premium Framer Sections &amp; Components!
             </h2>
             <p className="text-text-secondary-light dark:text-text-secondary-dark mb-8">
               Explore the full collection of premium Framer resources at Framify.design

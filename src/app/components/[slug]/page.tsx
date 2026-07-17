@@ -27,10 +27,12 @@ export default async function ComponentDetailPage({
           Back to Components
         </Link>
         <div className="max-w-3xl">
-          <div className="aspect-video bg-gradient-to-br from-accent/10 to-accent/5 dark:from-accent-dark dark:to-accent-dark/50 rounded-[20px] flex items-center justify-center mb-8">
-            <span className="text-5xl font-bold font-heading text-accent/30 dark:text-accent/50">
-              {component.title}
-            </span>
+          <div className="aspect-video rounded-[20px] overflow-hidden bg-accent-light dark:bg-accent-dark/50 mb-8">
+            <img
+              src={component.image}
+              alt={component.title}
+              className="w-full h-full object-cover"
+            />
           </div>
           <h1 className="text-[36px] md:text-[48px] font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-4">
             {component.title}

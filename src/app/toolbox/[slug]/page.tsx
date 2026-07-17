@@ -27,8 +27,17 @@ export default async function ToolDetailPage({
           Back to Toolbox
         </Link>
         <div className="max-w-2xl">
-          <div className="w-16 h-16 rounded-[20px] bg-accent/10 dark:bg-accent-dark flex items-center justify-center text-3xl mb-6">
-            {tool.icon}
+          <div className="w-20 h-20 rounded-[20px] bg-accent-light dark:bg-accent-dark/50 flex items-center justify-center overflow-hidden mb-6">
+            <img
+              src={tool.image}
+              alt={tool.title}
+              className="w-full h-full object-contain p-3 dark:hidden"
+            />
+            <img
+              src={tool.imageSecondary}
+              alt={tool.title}
+              className="w-full h-full object-contain p-3 hidden dark:block"
+            />
           </div>
           <span className="badge-custom mb-4 inline-block">{tool.category}</span>
           <h1 className="text-[36px] md:text-[48px] font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-4">

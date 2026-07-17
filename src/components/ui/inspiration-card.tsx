@@ -3,14 +3,22 @@ import type { Inspiration } from "@/lib/types";
 
 export function InspirationCard({ inspiration }: { inspiration: Inspiration }) {
   return (
-    <Link href={inspiration.link} className="card-custom overflow-hidden flex flex-col">
-      <div className="aspect-[4/3] bg-gradient-to-br from-accent/15 to-purple-300/10 dark:from-accent-dark dark:to-purple-900/30 flex items-center justify-center">
-        <span className="text-xl font-bold font-heading text-accent/30 dark:text-accent/50 text-center px-4">
-          {inspiration.title}
-        </span>
+    <Link href={inspiration.link} className="card-custom overflow-hidden flex flex-col group">
+      <div className="aspect-[4/3] overflow-hidden relative">
+        <img
+          src={inspiration.image}
+          alt={inspiration.title}
+          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+          loading="lazy"
+        />
+        <div className="absolute top-3 left-3">
+          <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/90 dark:bg-black/60 text-text-primary-light dark:text-text-primary-dark backdrop-blur-sm">
+            {inspiration.category}
+          </span>
+        </div>
       </div>
       <div className="p-5">
-        <h3 className="font-heading font-bold text-base text-text-primary-light dark:text-text-primary-dark mb-1">
+        <h3 className="font-heading font-bold text-[18px] text-text-primary-light dark:text-text-primary-dark mb-1">
           {inspiration.title}
         </h3>
         <p className="text-sm text-text-secondary-light dark:text-text-secondary-dark">

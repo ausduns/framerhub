@@ -2,7 +2,8 @@ export interface Tool {
   id: string;
   title: string;
   description: string;
-  icon: string;
+  image: string;
+  imageSecondary: string;
   category: string;
   link: string;
 }
