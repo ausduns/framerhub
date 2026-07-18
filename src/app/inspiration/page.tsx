@@ -1,25 +1,31 @@
-import { SectionHeader } from "@/components/ui/section-header";
-import { InspirationCard } from "@/components/ui/inspiration-card";
-import { inspirations } from "@/lib/data";
+import Navbar from "./sections/navbar";
+import HeroSection from "./sections/hero-section";
+import GetInspiredBySection from "./sections/get-inspired-by-section";
+import FramerSection from "./sections/framer-section";
+import Icon7 from "../svgs/svg-icon7";
 
-export default function InspirationPage() {
+export default function Page() {
   return (
-    <section className="py-16 md:py-24">
-      <div className="container-main">
-        <div className="text-center mb-12">
-          <h1 className="text-[36px] md:text-[48px] font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-4">
-            Get Inspired by Top Framer Designers
-          </h1>
-          <p className="text-text-secondary-light dark:text-text-secondary-dark max-w-2xl mx-auto">
-            Explore stunning designs created by talented Framer designers from around the world.
-          </p>
+    <>
+      <div className="block" id="main">
+        <div className="h-[127.8875rem] min-h-screen flex relative py-[1.5625rem] flex-col justify-start items-center content-center gap-15 overflow-hidden bg-background max-md:h-[231.825rem] md:max-lg:h-[138.325rem] 2xl:h-[100.775rem]">
+          <Navbar />
+          <div className="h-[min-content] min-h-screen contents relative min-w-0 py-[1.5625rem] flex-col justify-start items-center content-center gap-20 overflow-hidden bg-background">
+            <main className="w-304 flex relative max-w-335 flex-col justify-start items-start content-start shrink-0 gap-10 max-md:w-[356.3px] md:max-lg:w-192 2xl:w-335 2xl:[flex-direction:initial] grid-cols-1 2xl:grid-cols-2">
+              <HeroSection />
+              <GetInspiredBySection />
+            </main>
+          </div>
+          <FramerSection />
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {inspirations.map((inspiration) => (
-            <InspirationCard key={inspiration.id} inspiration={inspiration} />
-          ))}
-        </div>
+        <div className="block" id="template-overlay" />
       </div>
-    </section>
+      {" "}
+      <div className="w-0 h-0 block absolute top-200 left-0 z-0 overflow-hidden" aria-hidden="true" id="svg-templates">
+        <Icon7 />
+        {" "}
+      </div>
+      {" "}
+    </>
   );
 }

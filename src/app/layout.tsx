@@ -1,37 +1,57 @@
-import type { Metadata } from "next";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Nav } from "@/components/nav";
-import { Footer } from "@/components/footer";
+import "./ditto.css";
+import type { ReactNode } from "react";
+import { SITE_ORIGIN } from "../lib/site";
 
-export const metadata: Metadata = {
-  title: "FramerHub - The Ultimate Framer Template Library",
-  description:
-    "We pride ourselves on offering a diverse array of top-tier resources tailored to the needs of designers and developers.",
-  icons: {
-    icon: "/favicon.ico",
+export const metadata = {
+  "metadataBase": new URL(SITE_ORIGIN || "http://localhost:3000"),
+  "title": "FramerHub",
+  "description": "Our latest updates reflect our commitment to providing you with the most comprehensive and user-friendly template experience possible.",
+  "robots": "max-image-preview:large",
+  "alternates": {
+    "canonical": "/"
   },
+  "openGraph": {
+    "title": "FramerHub",
+    "description": "Our latest updates reflect our commitment to providing you with the most comprehensive and user-friendly template experience possible.",
+    "type": "website",
+    "url": "/",
+    "images": [
+      "https://framerusercontent.com/images/M1RxEFBwHjIBZ5tZnKb6nhrRBdw.jpg"
+    ]
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": "FramerHub",
+    "description": "Our latest updates reflect our commitment to providing you with the most comprehensive and user-friendly template experience possible.",
+    "images": [
+      "https://framerusercontent.com/images/M1RxEFBwHjIBZ5tZnKb6nhrRBdw.jpg"
+    ]
+  },
+  "icons": {
+    "icon": [
+      {
+        "url": "/assets/cloned/images/28467fb69d1e.png",
+        "media": "(prefers-color-scheme: light)"
+      },
+      {
+        "url": "/assets/cloned/images/28467fb69d1e.png",
+        "media": "(prefers-color-scheme: dark)"
+      }
+    ]
+  }
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport = {
+  "width": "device-width",
+  "initialScale": 1
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
-      <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Satoshi:wght@400;500;700;900&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="min-h-full flex flex-col bg-bg-light dark:bg-bg-dark text-text-primary-light dark:text-text-primary-dark">
-        <ThemeProvider>
-          <Nav />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </ThemeProvider>
+    <html lang="en">
+      <body className="block text-foreground font-body text-xs font-normal not-italic leading-3.5 tracking-normal text-start normal-case whitespace-normal indent-0 bg-background">
+        {children}
       </body>
     </html>
   );

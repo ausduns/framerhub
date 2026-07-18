@@ -1,110 +1,33 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import DittoMotion from "../ditto/DittoMotion";
+import Navbar from "./sections/navbar";
+import HeroSection from "./sections/hero-section";
+import SendUsYourSection from "./sections/send-us-your-section";
+import FramerSection from "./sections/framer-section";
+import Icon9 from "../svgs/svg-icon9";
 
-export default function SupportPage() {
+export default function Page() {
   return (
-    <section className="py-16 md:py-24">
-      <div className="container-main">
-        <div className="max-w-4xl mx-auto">
-          {/* Hero */}
-          <div className="text-center mb-16">
-            <h1 className="text-[36px] md:text-[48px] font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-4">
-              Meet Fastest Support
-            </h1>
-            <p className="text-lg text-text-secondary-light dark:text-text-secondary-dark max-w-2xl mx-auto mb-4">
-              Experience the convenience of seamless integration and stay ahead of the curve with
-              our exclusive offerings.
-            </p>
-            <p className="text-sm text-text-secondary-light dark:text-text-secondary-dark">
-              Trusted by Over 1500+ Global Companies
-            </p>
+    <>
+      <div className="block" id="main">
+        <div className="h-[1924.5px] min-h-screen flex relative py-[1.5625rem] flex-col justify-start items-center content-center gap-15 overflow-hidden bg-background max-md:h-[183.6rem] md:max-lg:h-[2117.1px] 2xl:h-[1470.1px]">
+          <Navbar />
+          <div className="h-[min-content] min-h-screen contents relative min-w-0 py-[1.5625rem] flex-col justify-start items-center content-center gap-15 overflow-hidden bg-background">
+            <main className="w-304 flex relative max-w-335 p-10 rounded-[20px] flex-col justify-start items-start content-start shrink-0 gap-15 overflow-hidden bg-surface shadow-[var(--clr-0)_4px_4px_20px_0px] max-md:w-[356.3px] max-md:py-7.5 max-md:px-5 md:max-lg:w-192 2xl:w-335 2xl:[flex-direction:initial] after:content-[''] after:block after:absolute after:inset-0 after:rounded-tl-[20px] grid-cols-1 2xl:grid-cols-2">
+              <HeroSection />
+              <SendUsYourSection />
+            </main>
           </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-            {/* Contact Info */}
-            <div>
-              <h3 className="font-heading font-bold text-xl text-text-primary-light dark:text-text-primary-dark mb-8">
-                Office Hours
-              </h3>
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded-full bg-accent/10 dark:bg-accent-dark flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5 text-accent" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-sm text-text-primary-light dark:text-text-primary-dark mb-1">
-                      Address
-                    </p>
-                    <p className="text-sm text-text-secondary-light dark:text-text-secondary-dark">
-                      1522 Cohoe Ct, Kenai, Alaska 99611, USA
-                    </p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded-full bg-accent/10 dark:bg-accent-dark flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5 text-accent" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-sm text-text-primary-light dark:text-text-primary-dark mb-1">
-                      Email Us
-                    </p>
-                    <p className="text-sm text-text-secondary-light dark:text-text-secondary-dark">
-                      help@company.com
-                    </p>
-                    <p className="text-sm text-text-secondary-light dark:text-text-secondary-dark">
-                      info@company.com
-                    </p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded-full bg-accent/10 dark:bg-accent-dark flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5 text-accent" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-sm text-text-primary-light dark:text-text-primary-dark mb-1">
-                      Call Us
-                    </p>
-                    <p className="text-sm text-text-secondary-light dark:text-text-secondary-dark">
-                      +(907) 822-3177
-                    </p>
-                    <p className="text-sm text-text-secondary-light dark:text-text-secondary-dark">
-                      +(907) 262-2578
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Contact Form */}
-            <div>
-              <div className="card-custom p-8">
-                <h4 className="font-heading font-bold text-lg text-text-primary-light dark:text-text-primary-dark mb-6">
-                  Send Us Your Query
-                </h4>
-                <form className="space-y-4">
-                  <input
-                    type="text"
-                    placeholder="Your Name"
-                    className="input-field"
-                  />
-                  <input
-                    type="email"
-                    placeholder="Your Email"
-                    className="input-field"
-                  />
-                  <textarea
-                    placeholder="Your Message"
-                    rows={4}
-                    className="input-field rounded-[20px] resize-none"
-                  />
-                  <button type="submit" className="btn-primary w-full py-3">
-                    Send Message
-                  </button>
-                </form>
-              </div>
-            </div>
-          </div>
+          <FramerSection />
         </div>
+        <div className="block" id="template-overlay" />
       </div>
-    </section>
+      {" "}
+      <div className="w-0 h-0 block absolute top-200 left-0 z-0 overflow-hidden" aria-hidden="true" id="svg-templates">
+        <Icon9 />
+        {" "}
+      </div>
+      {" "}
+      <DittoMotion spec={{"waapi":[{"anchor":"motion-ul","keyframes":[{"offset":null,"easing":"linear","composite":"auto","transform":"translateX(0px)","computedOffset":0},{"offset":null,"easing":"linear","composite":"auto","transform":"translateX(2196px)","computedOffset":1}],"duration":43920,"delay":0,"easing":"linear","iterations":-1,"direction":"normal","fill":"auto"}],"rotators":[],"reveals":[],"marquees":[{"anchor":"motion-ul","pxPerSec":49,"periodPx":1810}]}} />
+    </>
   );
 }

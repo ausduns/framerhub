@@ -1,57 +1,42 @@
-import { testimonials } from "@/lib/data";
-import { Star } from "lucide-react";
+import DittoMotion from "../ditto/DittoMotion";
+import Navbar from "./sections/navbar";
+import HeroSection from "./sections/hero-section";
+import FramerhubHasBeenSection from "./sections/framerhub-has-been-section";
+import EasyToUseSection from "./sections/easy-to-use-section";
+import FramerSection from "./sections/framer-section";
+import Illustration2 from "../svgs/svg-illustration2";
+import Illustration3 from "../svgs/svg-illustration3";
+import Icon7 from "../svgs/svg-icon7";
 
-export default function ReviewPage() {
+export default function Page() {
   return (
-    <section className="py-16 md:py-24">
-      <div className="container-main">
-        <div className="text-center mb-12">
-          <h1 className="text-[36px] md:text-[48px] font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-4">
-            Over 3900+ Happy Customers
-          </h1>
-          <p className="text-text-secondary-light dark:text-text-secondary-dark max-w-2xl mx-auto mb-6">
-            Our focus on innovation and user experience means our templates and components are
-            designed to streamline workflows and elevate designs.
-          </p>
-          <div className="inline-flex items-center gap-2 badge-custom px-4 py-2">
-            <span>Trusted by Over 1500+ Global Companies</span>
+    <>
+      <div className="block" id="main">
+        <div className="h-[2694.1px] min-h-screen flex relative py-[1.5625rem] flex-col justify-start items-center content-center gap-15 overflow-hidden bg-background max-md:h-[248.3125rem] md:max-lg:h-[3055.9px] 2xl:h-[126.65rem]">
+          <Navbar />
+          <div className="h-[min-content] min-h-screen contents relative min-w-0 py-[1.5625rem] flex-col justify-start items-center content-center gap-15 overflow-hidden bg-background">
+            <main className="w-304 flex relative max-w-335 p-10 rounded-[20px] flex-col justify-start items-start content-start shrink-0 gap-15 overflow-hidden bg-surface shadow-[var(--clr-0)_4px_4px_20px_0px] max-md:w-[356.3px] max-md:py-7.5 max-md:px-5 md:max-lg:w-192 2xl:w-335 after:content-[''] after:block after:absolute after:inset-0 after:rounded-tl-[20px]">
+              <HeroSection />
+              <div className="w-full h-px block relative shrink-0 overflow-hidden bg-clr-6" />
+              <FramerhubHasBeenSection />
+              <EasyToUseSection />
+            </main>
           </div>
+          <FramerSection />
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {testimonials.map((t, i) => (
-            <div
-              key={t.id}
-              className={`card-custom p-8 flex flex-col ${
-                i === 2 ? "md:col-span-3 max-w-2xl mx-auto w-full" : ""
-              }`}
-            >
-              <div className="flex items-center gap-1 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                ))}
-              </div>
-              <p className="text-text-secondary-light dark:text-text-secondary-dark leading-relaxed mb-6 flex-1">
-                &ldquo;{t.quote}&rdquo;
-              </p>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-accent/10 dark:bg-accent-dark flex items-center justify-center text-accent font-bold text-sm">
-                  {t.name.charAt(0)}
-                </div>
-                <div>
-                  <p className="font-semibold text-sm text-text-primary-light dark:text-text-primary-dark">
-                    {t.name}
-                  </p>
-                  <p className="text-xs text-text-secondary-light dark:text-text-secondary-dark">
-                    {t.role}
-                    {t.company ? `, ${t.company}` : ""}
-                  </p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <div className="block" id="template-overlay" />
       </div>
-    </section>
+      {" "}
+      <div className="w-0 h-0 block absolute top-200 left-0 z-0 overflow-hidden" aria-hidden="true" id="svg-templates">
+        <Illustration2 />
+        {" "}
+        <Illustration3 />
+        {" "}
+        <Icon7 />
+        {" "}
+      </div>
+      {" "}
+      <DittoMotion spec={{"waapi":[{"anchor":"motion-ul","keyframes":[{"offset":null,"easing":"linear","composite":"auto","transform":"translateX(0px)","computedOffset":0},{"offset":null,"easing":"linear","composite":"auto","transform":"translateX(2196px)","computedOffset":1}],"duration":43920,"delay":0,"easing":"linear","iterations":-1,"direction":"normal","fill":"auto"}],"rotators":[],"reveals":[],"marquees":[{"anchor":"motion-ul","pxPerSec":49,"periodPx":1810}]}} />
+    </>
   );
 }

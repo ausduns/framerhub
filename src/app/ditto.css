@@ -1,0 +1,15 @@
+[data-ditto-id="style-div"]{background-image:radial-gradient(25% 48.2541% at 55.776% 92.4959%, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0) 100%)}
+@media (min-width: 572px) and (max-width: 1024px) {
+[data-ditto-id="style-div"]{background-image:radial-gradient(25% 36.6609% at 8.66388% 53.1224%, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0) 100%)}
+}
+@media (min-width: 1601px) {
+[data-ditto-id="style-div"]{background-image:radial-gradient(25% 43.005% at 66.6598% 24.6613%, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0) 100%)}
+}
+[data-ditto-id="style-div-2"]{background-image:radial-gradient(20.1633% 48.9526% at 55.776% 92.4959%, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0) 100%)}
+@media (min-width: 572px) and (max-width: 1024px) {
+[data-ditto-id="style-div-2"]{background-image:radial-gradient(17.1845% 44.0657% at 8.66388% 53.1224%, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0) 100%)}
+}
+@media (min-width: 1601px) {
+[data-ditto-id="style-div-2"]{background-image:radial-gradient(18.594% 45.9604% at 66.6598% 24.6613%, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0) 100%)}
+}
+[data-ditto-id="style-input"]::placeholder{color:rgba(0, 0, 0, 0.3)}
