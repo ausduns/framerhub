@@ -1,5 +1,5 @@
-import Navbar from "./sections/navbar";
-import FramerSection from "./sections/framer-section";
+import Navbar from "../sections/navbar";
+import FramerSection from "../sections/framer-section";
 import FeatureCard, { type FeatureCardData } from "./components/feature-card";
 import Icon6 from "../svgs/svg-icon6";
 import { FeatureCard_styles } from "./_styles";

@@ -1,8 +1,8 @@
 import DittoMotion from "../ditto/DittoMotion";
-import Navbar from "./sections/navbar";
+import Navbar from "../sections/navbar";
 import HeroSection from "./sections/hero-section";
 import SendUsYourSection from "./sections/send-us-your-section";
-import FramerSection from "./sections/framer-section";
+import FramerSection from "../sections/framer-section";
 import Icon9 from "../svgs/svg-icon9";
 
 export default function Page() {

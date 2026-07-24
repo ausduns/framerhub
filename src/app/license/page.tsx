@@ -1,6 +1,6 @@
-import Navbar from "./sections/navbar";
+import Navbar from "../sections/navbar";
 import HeroSection from "./sections/hero-section";
-import FramerSection from "./sections/framer-section";
+import FramerSection from "../sections/framer-section";
 import Icon6 from "../svgs/svg-icon6";
 
 export default function Page() {

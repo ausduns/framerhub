@@ -1,7 +1,7 @@
-import Navbar from "./sections/navbar";
+import Navbar from "../sections/navbar";
 import HeroSection from "./sections/hero-section";
 import PremiumFramerTemplatesSection from "./sections/premium-framer-templates-section";
-import FramerSection from "./sections/framer-section";
+import FramerSection from "../sections/framer-section";
 import Icon7 from "../svgs/svg-icon7";
 
 export default function Page() {

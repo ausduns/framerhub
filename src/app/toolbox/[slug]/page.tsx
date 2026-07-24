@@ -2,8 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { tools } from "@/lib/data";
 import { ArrowLeft, ExternalLink, Check } from "lucide-react";
-import Navbar from "../sections/navbar";
-import FramerSection from "../sections/framer-section";
+import Navbar from "../../sections/navbar";
+import FramerSection from "../../sections/framer-section";
 
 export async function generateStaticParams() {
   return tools.map((tool) => ({ slug: tool.id }));

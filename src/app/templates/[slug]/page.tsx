@@ -2,8 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { templates } from "@/lib/data";
 import { ArrowLeft, Check, Sparkles } from "lucide-react";
-import Navbar from "../sections/navbar";
-import FramerSection from "../sections/framer-section";
+import Navbar from "../../sections/navbar";
+import FramerSection from "../../sections/framer-section";
 
 export async function generateStaticParams() {
   return templates.map((t) => ({ slug: t.id }));
